@@ -81,3 +81,7 @@ Para verificar el manejo de estados de la lista remota (`ChangeNotifier`), se pr
 - **Estado de Carga:** Desde las herramientas de desarrollador de Chrome (*DevTools > Network*), se limitó la velocidad de red a **3G** y se pulsó el botón de recarga (`↻`) para visualizar el indicador circular de carga durante la petición.
 - **Estado Vacío:** En `TaskApiService`, se cambió temporalmente la constante `userId` por `9999` y se reinició la aplicación (*Hot Restart*), comprobando el mensaje *"Todavía no hay tareas"* junto con el botón **Actualizar**. Posteriormente se restauró el `userId = 3`.
 - **Estado de Error y Reintento:** Se desactivó la conexión a internet (modo *Offline*) y se recargó la lista para verificar el mensaje *"No se pudieron cargar las tareas."* y el botón **Reintentar**. Al reactivar la conexión y pulsar **Reintentar**, la lista se recuperó sin necesidad de reiniciar la aplicación.
+
+
+## Limitación de la API (JSONPlaceholder)
+Las operaciones de creación (`POST`), actualización (`PATCH`) y eliminación (`DELETE`) se realizan contra JSONPlaceholder, una API de práctica que **simula las escrituras** devolviendo códigos de respuesta exitosos sin persistir los cambios en su servidor. Por ello, los cambios se reflejan en memoria mientras la aplicación está abierta y se restablecen al reiniciar.
