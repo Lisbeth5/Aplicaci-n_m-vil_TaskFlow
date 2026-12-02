@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import 'tasks_view_model.dart';
 
 class TaskDraft {
   const TaskDraft({
@@ -65,6 +68,8 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isSaving = context.watch<TasksViewModel>().isSaving;
+
     final dateText = _dueDate == null
         ? 'Seleccionar fecha límite'
         : '${_dueDate!.day.toString().padLeft(2, '0')}/'
@@ -191,13 +196,15 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       OutlinedButton(
-                        onPressed: () => context.pop(),
+                        onPressed: isSaving ? null : () => context.pop(),
                         child: const Text('Cancelar'),
                       ),
                       const SizedBox(width: 12),
                       FilledButton(
-                        onPressed: _submit,
-                        child: const Text('Guardar tarea'),
+                        onPressed: isSaving ? null : _submit,
+                        child: Text(
+                          isSaving ? 'Guardando...' : 'Guardar tarea',
+                        ),
                       ),
                     ],
                   ),
